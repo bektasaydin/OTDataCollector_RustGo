@@ -87,3 +87,6 @@ Backend (IT): Go, gRPC, Gorilla WebSocket, SQLite (modernc.org/sqlite)
 Edge/Worker (OT): Rust, Tokio, Tonic (gRPC), Reqwest
 Frontend (UI): React, Vite, Tailwind CSS, Recharts, Lucide Icons
 Message Broker: Apache Kafka, Zookeeper
+
+
+Bu proje MIT Lisansı altında lisanslanmıştır.
