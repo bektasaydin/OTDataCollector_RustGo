@@ -1,0 +1,28 @@
+syntax = "proto3";
+package iiot;
+
+// Go tarafında kodların üretileceği klasör
+option go_package = "./pb";
+
+// Rust'ın sunacağı, Go'nun çağıracağı servis
+service EdgeWorker {
+  // Go, Rust'a "Şu cihazı oku" der. Rust ise sürekli veri akıtır (stream).
+  rpc StreamPlcData (ReadCommand) returns (stream SensorData);
+}
+
+// Go'nun Rust'a göndereceği emir (Konfigürasyon)
+message ReadCommand {
+  string device_id = 1;       // Örn: "Kaynak_Robotu_1"
+  string protocol = 2;        // Örn: "S7" veya "OPC-UA"
+  string ip_address = 3;      // Örn: "192.168.1.50"
+  int32 poll_rate_ms = 4;     // Örn: 100 (100 milisaniyede bir oku)
+  string node_address = 5; // YENİ EKLENEN ALAN (Örn: DB1.DBD10 veya 40001)
+}
+
+// Rust'ın Go'ya sürekli pompalayacağı veri
+message SensorData {
+  string device_id = 1;
+  double value = 2;           // Okunan ham değer
+  string timestamp = 3;       // Zaman damgası
+  string quality = 4;         // "GOOD", "BAD"
+}
